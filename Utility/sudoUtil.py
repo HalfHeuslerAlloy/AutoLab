@@ -58,7 +58,7 @@ class Util(tk.Frame):
         self.Function_Menu=ttk.OptionMenu(sudoTab, self.Function, *self.FunctionList)#use ttk Optionmenu in order to use the handy .setmenu option
         self.Function_Menu.grid(column=2, row=1)
         
-        print(self.Function_Menu.keys())
+        #print(self.Function_Menu.keys())
         
         #Input the parameters
         self.Input_Label=tk.Label(sudoTab, text="Parameter Entry")

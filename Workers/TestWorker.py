@@ -77,8 +77,7 @@ class Handler(ttk.Notebook):
         self.DwellEntry.insert(tk.END,"0.1")
         self.DwellEntry.pack()
         
-        self.SkipButton = tk.Button(self.MainFrame,text="Skip",command=self.Skip)
-        self.SkipButton.pack()
+
         
         # data=[np.linspace(0,10,10),np.sin(np.linspace(0,10,10))]
         # self.preveiw=Utility.Preview_plot(self.MainFrame,data)
@@ -87,6 +86,7 @@ class Handler(ttk.Notebook):
         self.Ramp_Table=Utility.Dynamic_Ramps(self.MainFrame)
         self.Ramp_Table.RampFrame.pack()
 
+    
 
 
     def Start(self,Pipe):
@@ -95,7 +95,9 @@ class Handler(ttk.Notebook):
         Stp  = float(self.StopEntry.get() )
         Steps = float(self.StepsEntry.get())
         Dwl  = float(self.DwellEntry.get())
+        print(self.Ramp_Table.output_Table())
         
+        self.Ramp_Table.unBind()
         try:
 
             self.Worker = Process(target=Worker, args=(Pipe,self.Header_List,Str,Stp,Steps,Dwl))
@@ -132,6 +134,16 @@ class Handler(ttk.Notebook):
        
         return True
     
+    def Cleanup(self):
+        """
+        Re-enable the Dynamic Table once the measurement has finished
+
+        Returns
+        -------
+        None.
+
+        """
+        self.Ramp_Table.reBind()
 
         
 def Worker(Pipe,Headers,Str,Stp,Steps,Dwl):
@@ -157,12 +169,12 @@ def Worker(Pipe,Headers,Str,Stp,Steps,Dwl):
         Pipe.send([X,Y1,Y2])
 
         time.sleep(Dwl)
-    try:
-       X[4]#nonsense. will throw an error.
-    except Exception as e:
-        Pipe.send(e)
-    finally:    
-        Pipe.send("Esc")
+    # try:
+    #    X[4]#nonsense. will throw an error.
+    # except Exception as e:
+    #     Pipe.send(e)
+    # finally:    
+    #     Pipe.send("Esc")
 
 
 

@@ -709,6 +709,10 @@ class Window(tk.Frame):
             print(e)
         self.MeasureActive = False
         self.CloseSaveFile()
+        try:
+            self.MeasHandler.Cleanup()#run anything that needs to occur at end of measurement
+        except AttributeError:
+            pass#handle the case where there is no Cleanup routine
         
     def StopMeasure(self):
         """
@@ -737,6 +741,10 @@ class Window(tk.Frame):
             
             self.MeasureActive = False
             self.CloseSaveFile()
+            try:
+                self.MeasHandler.Cleanup()#run anything that needs to occur at end of measurement
+            except AttributeError:
+                pass#handle the case where there is no Cleanup routine
         
         else:
             print("Failed to stop process! It's out of control!")
